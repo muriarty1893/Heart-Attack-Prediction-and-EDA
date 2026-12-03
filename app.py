@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, jsonify
 import requests
+import os
 import joblib
 from pathlib import Path
 
@@ -7,8 +8,8 @@ app = Flask(__name__)
 # scroll ile değer değişmesi 
 # inputlar için dropdown menü
 # 
-# Google Maps API Key
-GOOGLE_MAPS_KEY = "AIzaSyDbVk9SRUpOCbNH39nKN9cYRweWUqt3RtI"
+# Google Maps API key, from the environment (never commit it): GOOGLE_MAPS_KEY=... python app.py
+GOOGLE_MAPS_KEY = os.environ.get("GOOGLE_MAPS_KEY", "")
 
 # Model yükleme
 try:

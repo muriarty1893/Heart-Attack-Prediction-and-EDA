@@ -1,5 +1,10 @@
 # Heart Attack EDA & Prediction (88% Accuracy)
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-2e7d4f.svg)](LICENSE)
+![Python 3](https://img.shields.io/badge/python-3-3776ab?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-f7931e?logo=scikitlearn&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?logo=flask)
+
 This project demonstrates exploratory data analysis (EDA) and prediction modeling on a heart attack dataset to identify risk factors and predict the likelihood of a heart attack with an impressive accuracy of 88%. The notebook is hosted on Kaggle and serves as a comprehensive guide to understanding the dataset and building machine learning models for medical predictions.
 
 ## Dataset Description
@@ -54,6 +59,38 @@ We have extended the functionality by integrating a user-friendly interface with
    - Lists nearby hospitals within a 15 km radius.
    - Marks the locations of these hospitals on the map for easy navigation.
 
+## Repository contents
+
+| File | What it is |
+|---|---|
+| `EDA.ipynb` | exploratory data analysis (pandas, seaborn, plotly) |
+| `Modeling.ipynb` | model training and comparison (scikit-learn) |
+| `heart.csv` | the dataset (303 patients, 13 features, `output` is the target) |
+| `logreg_model.pkl` | the trained logistic regression model used by the web app |
+| `app.py`, `templates/index.html` | the Flask web app (Turkish interface) |
+| `ML Poster.pdf` | the project poster |
+
+## Run the notebooks
+
+```bash
+pip install pandas numpy matplotlib seaborn plotly scikit-learn jupyter
+jupyter notebook
+```
+
+## Run the web app
+
+```bash
+pip install flask requests joblib scikit-learn
+export GOOGLE_MAPS_KEY=your-key   # Maps Embed API and Places API enabled
+python app.py                     # http://127.0.0.1:5000
+```
+
+The model loads without a key; only the map and the hospital list need one. Restrict the key to your
+domain and to those two APIs in Google Cloud. Use a scikit-learn version close to the one the model was
+saved with, or retrain it in `Modeling.ipynb`.
+
+**This is a student project, not a medical device.** Its predictions are not medical advice.
+
 ## Applications
 
 This project can serve as:
@@ -65,3 +102,7 @@ This project can serve as:
 ## Acknowledgments
 
 Special thanks to the Kaggle community and contributors for making the dataset and resources available for public use. This project aligns with efforts to leverage AI and data analysis for improving healthcare outcomes.
+
+## License
+
+Code: [MIT](LICENSE). The dataset comes from Kaggle and stays under its original terms.
